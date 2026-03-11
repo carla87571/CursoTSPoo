@@ -698,9 +698,26 @@ const notificaciones: Notificable[] = [
 ];
 
 console.log('\nEnviando notificaciones por diferentes canales:');
-notificaciones[0].enviarNotificacion('Bienvenido!', 'user@example.com');
-notificaciones[1].enviarNotificacion('Código: 1234', '5551234567');
-notificaciones[2].enviarNotificacion('Nueva oferta', 'abc123def456ghi789jkl012');
+// Opción 1: Usando variables individuales (más seguro)
+const emailService = notificaciones[0];
+const smsService = notificaciones[1];
+const pushService = notificaciones[2];
+
+if (emailService) emailService.enviarNotificacion('Bienvenido!', 'user@example.com');
+if (smsService) smsService.enviarNotificacion('Código: 1234', '5551234567');
+if (pushService) pushService.enviarNotificacion('Nueva oferta', 'abc123def456ghi789jkl012');
+
+// Opción 2: Usando forEach (mejor práctica)
+console.log('\nUsando forEach (mejor práctica):');
+const mensajes = [
+  { mensaje: 'Bienvenido!', destinatario: 'user@example.com' },
+  { mensaje: 'Código: 1234', destinatario: '5551234567' },
+  { mensaje: 'Nueva oferta', destinatario: 'abc123def456ghi789jkl012' }
+];
+
+notificaciones.forEach((servicio, index) => {
+  servicio.enviarNotificacion(mensajes[index]!.mensaje, mensajes[index]!.destinatario);
+});
 
 console.log('\n💡 ¿Por qué solo interface aquí?');
 console.log('   - Email, SMS y Push son servicios TOTALMENTE DIFERENTES');
